@@ -69,7 +69,7 @@ Installation Steps
 
 Unfortunately, the latest version of R is not always available by default in Ubuntu. To remedy this problem, we need to add a CRAN repository to the system package manager:
 
-    sudo add-apt-repository "deb http://streaming.stat.iastate.edu/CRAN/bin/linux/ubuntu trusty/
+    sudo add-apt-repository "deb http://streaming.stat.iastate.edu/CRAN/bin/linux/ubuntu trusty/"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 51716619E084DAB9
 
 You can also replace "streaming.stat.iastate.edu/CRAN" with a CRAN mirror of your choice. Now we're ready to install a bunch of stuff
