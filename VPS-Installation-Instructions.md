@@ -113,10 +113,10 @@ If you do not already have a GitHub account, head to https://github.com/ and mak
 
 Here's an example of how you might fill out the required fields:
 
-* **Application name:** MyFancyRCloudInstance
-* **Homepage URL:** http://xxx.xxx.xxx.xx:8080/login.R
-* **Application description:** I am so fancy with my fancy cloud computing tools. 
-* **Authorization callback URL:** http://xxx.xxx.xxx.xx:8080/login_successful.R
+* **Application name:** `MyFancyRCloudInstance`
+* **Homepage URL:** `http://xxx.xxx.xxx.xx:8080/login.R`
+* **Application description:** `I am so fancy with my fancy cloud computing tools.`
+* **Authorization callback URL:** `http://xxx.xxx.xxx.xx:8080/login_successful.R`
 
 As before, replace "xxx.xxx.xxx.xx" with the IP address of your server. When you click the create button, you will see a page which gives you two important pieces of information: "Client ID" and "Client Secret". Don't share your client secret with others or post it online; it's a secret.
 
