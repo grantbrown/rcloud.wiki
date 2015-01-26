@@ -12,13 +12,13 @@ Introduction
 Setting up a VPS
 -------------------
 
-Never set up a VPS before? No worries, it's really not very difficult. If you are a student, you should start by getting access to the [Github Student Developer Pack](https://education.github.com/pack). This gives you a whole bunch of free stuff, but what we're most interested in here is the $100 credit to digital ocean. 
+Never set up a VPS before? No worries, it's really not very difficult. If you are a student, you should start by getting access to the [Github Student Developer Pack](https://education.github.com/pack). This gives you a whole bunch of free stuff, but what we're most interested in here is the $100 credit to [Digital Ocean](https://www.digitalocean.com). 
 
 If you're not a student, or want to shop around, any VPS provider that provides a recent version of Ubuntu will work. In any case, make sure you get a machine with at least a few Gigabytes of RAM and two processors. You should also take close note of the name you choose for your VPS, this is your "hostname". For this tutorial, we'll choose "MyFancyRCloudInstance". 
 
-Once you set up your virtual server, you should be able to log in via SSH. If your personal computer is a windows machine, you'll need to download a program like [putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) to do this, or if you want to be really fancy use [virtualbox](https://www.virtualbox.org/) to try running your own Linux installation. Users of OSX and any Linux distribution should have SSH already available via their respective terminal application. 
+Once you set up your virtual server, you should be able to log in via SSH. If your personal computer is a windows machine, you'll need to download a program like [putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) to do this, or if you want to be really cool use [virtualbox](https://www.virtualbox.org/) to try running your own Linux installation. Users of Linux and OSX should have SSH already available via their respective terminal application. 
 
-The set up process at whatever VPS provider you've chosen should have supplied you with an IP address and a root password. You can now log into your machine like so:
+The setup process at whatever VPS provider you've chosen should have supplied you with an IP address and a root password. You can now log into your machine like so:
 
     ssh root@xxx.xxx.xxx.xx
 
@@ -39,11 +39,11 @@ You will also want to create a home directory for this new user, and assign it t
     sudo mkdir ~
     sudo chown mynewuser ~
 
-Finally, you're probably going to want to prevent anyone from logging into your server as root. Leaving an exposed root account is bad practice, especially if you've used a weak password. You can do this in Ubuntu 14.04 by editing the file 
+Finally, you're probably going to want to prevent anyone from logging into your server as root. Leaving an exposed root account is bad practice, and is even worse if you've used a weak password (for shame!). You can do this in Ubuntu 14.04 by editing the file 
 
     /etc/ssh/sshd_config
 
-An easy to use command line text editor called "nano" can be used for this purpose
+An easy to use command line text editor called "nano" can be used for this purpose, though of course you are free to use vim/emacs etc. 
 
     sudo nano /etc/ssh/sshd_config
 
@@ -63,6 +63,7 @@ After a few seconds, it should be ready to let you log in as your new user:
 
     ssh mynewuser@xxx.xxx.xxx.xx
 
+Congratulations! You now have a virtual private server. 
 
 Installation Steps
 -------------------
@@ -71,6 +72,7 @@ Unfortunately, the latest version of R is not always available by default in Ubu
 
     sudo add-apt-repository "deb http://streaming.stat.iastate.edu/CRAN/bin/linux/ubuntu trusty/"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 51716619E084DAB9
+    sudo apt-get update
 
 You can also replace "streaming.stat.iastate.edu/CRAN" with a CRAN mirror of your choice. Now we're ready to install a bunch of stuff
 
@@ -95,9 +97,9 @@ With that prerequisite out of the way, we can install the rcloud-support package
     > install.packages("rcloud.support", repos=c("http://RForge.net",
                        "http://R.research.att.com"), type="source")
 
-Next, we need to install the default key-value store that RCloud uses, which is called redis. Follow the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis). 
+Next, we need to install the default key-value store that RCloud uses, which is called redis. Follow the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis). The default installation configuration is fine. 
 
-With that out of the way, we should install the prerequisite for RCloud's search functionality. If you don't care about searching through files, you can omit these steps. 
+With that out of the way, we should install the prerequisite for RCloud's search functionality (solr). If you don't care about searching through files, you can omit these steps. 
 
     sudo apt-get install openjdk-7-jdk
     cd ~/rcloud/conf/solr
@@ -105,22 +107,20 @@ With that out of the way, we should install the prerequisite for RCloud's search
 
 Make note of the recommendation the output of solrsetup.sh gives with respect to RCloud's configuration file - you will need this in the steps below.
 
-We need to create a file called rcloud.conf in this folder, which will tell rcloud everything it needs to know about the environment and the authentication it needs. This is a good time to get the GitHub side of things set up. If you do not already have a GitHub account, head to https://github.com/ and make one. Once you're registered and logged in, head to [your settings/applications page](https://github.com/settings/applications). Click the "Register New Application" button. 
+Next, we need to create a file called rcloud.conf in '~/rcloud/conf', which will tell rcloud everything it needs to know about the environment and the authentication it needs. As we need authentication information to do this, this is a good time to get the GitHub side of things set up. 
+
+If you do not already have a GitHub account, head to https://github.com/ and make one. Once you're registered and logged in, head to [your settings/applications page](https://github.com/settings/applications). Click the "Register New Application" button. 
 
 Here's an example of how you might fill out the required fields:
 
 * **Application name:** MyFancyRCloudInstance
 * **Homepage URL:** http://xxx.xxx.xxx.xx:8080/login.R
 * **Application description:** I am so fancy with my fancy cloud computing tools. 
-* **Authorization callback URL:** http://104.236.254.27:8080/login_successful.R
+* **Authorization callback URL:** http://xxx.xxx.xxx.xx:8080/login_successful.R
 
-As before, replace "xxx.xxx.xxx.xx" with the IP address of your server. When you click the create button, you will see a page which gives you two important pieces of information: "Client ID" and "Client Secret". Don't share your client secret with others or post it online, it's a secret.
+As before, replace "xxx.xxx.xxx.xx" with the IP address of your server. When you click the create button, you will see a page which gives you two important pieces of information: "Client ID" and "Client Secret". Don't share your client secret with others or post it online; it's a secret.
 
-Head back to your SSH window, and quickly make a folder:
-
-    mkdir ~/rcloud/data/gists
-
-Next, we need to make our rcloud.conf file.
+Head back to your SSH window. We are now ready to make our rcloud.conf file.
 
     nano ~/rcloud/conf/rcloud.conf
 
@@ -134,7 +134,6 @@ Below is what our example rcloud.conf looks like. You will need to replace zzz.z
     github.api.url: https://api.github.com/
     github.gist.url: https://gist.github.com/
     gist.backend: githubgist
-    gist.git.root: ${ROOT}/data/gists
     solr.host.port: 127.0.0.1:8983
     solr.collection: collection1
     solr.url: <your URL from solrsetup.sh>
